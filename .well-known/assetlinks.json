@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.lapbro",
+    "sha256_cert_fingerprints": ["71:E9:8B:6C:76:FF:D3:94:73:F8:4F:DF:1F:99:BB:04:BB:4C:67:F6:CD:E3:67:92:37:D2:7E:35:90:3B:EB:1E"]
+  }
+}]

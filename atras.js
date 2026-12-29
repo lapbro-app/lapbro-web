@@ -1,6 +1,6 @@
 // Idioma de estas páginas: el de ?l=, el elegido en el juego o el del dispositivo (catalán, gallego y euskera → español; si no lo tenemos → inglés).
 // Se quita de la página el que no toca, antes de que borrar.js busque su formulario.
-const NOM={es:'Español',en:'English',de:'Deutsch',fr:'Français',pt:'Português'},INI={es:'Inicio',en:'Home',de:'Startseite',fr:'Accueil',pt:'Início'},ADM=["en", "de", "fr", "pt"]; // ADM: como en el juego, los que de momento solo ve la cuenta admin
+const NOM={es:'Español',en:'English',de:'Deutsch',fr:'Français',pt:'Português'},INI={es:'Inicio',en:'Home',de:'Startseite',fr:'Accueil',pt:'Início'},ADM=[]; // ADM: como en el juego, los que de momento solo ve la cuenta admin
 const HAY=(d=>Object.keys(NOM).filter(k=>d||!ADM.includes(k)))((()=>{try{return localStorage.getItem('rebufo.dev')==='1'}catch(e){}})());
 const LG=(()=>{const si=k=>HAY.includes(k);if(!si('en'))return'es';let l=(/[?&]l=(\w\w)/.exec(location.search)||[])[1];if(si(l))return l;try{l=localStorage.getItem('rebufo.idioma')}catch(e){}
  if(si(l))return l;for(const x of navigator.languages||[navigator.language]){const k=String(x).slice(0,2).toLowerCase();if(si(k))return k;if(/ca|gl|eu/.test(k))return'es'}return'en'})();

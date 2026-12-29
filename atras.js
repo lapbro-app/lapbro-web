@@ -1,6 +1,6 @@
 // Idioma de estas páginas: el de ?l=, el elegido en el juego o el del dispositivo (español, catalán, gallego y euskera → español; el resto → inglés).
 // Se quita de la página el que no toca, antes de que borrar.js busque su formulario.
-const PRE=true,ADM=(()=>{try{return localStorage.getItem('rebufo.dev')==='1'}catch(e){}})(); // PRE: como en el juego, otro idioma solo para la cuenta admin
+const PRE=false,ADM=(()=>{try{return localStorage.getItem('rebufo.dev')==='1'}catch(e){}})(); // PRE: como en el juego, otro idioma solo para la cuenta admin
 const LG=PRE&&!ADM?'es':(()=>{let l=(/[?&]l=(\w\w)/.exec(location.search)||[])[1];try{l=l||localStorage.getItem('rebufo.idioma')}catch(e){}
  if(l==='es'||l==='en')return l;for(const x of navigator.languages||[navigator.language]){if(/^en/i.test(x))return'en';if(/^(es|ca|gl|eu)/i.test(x))return'es'}return'en'})();
 {const m=document.querySelector('main[lang='+LG+']');document.querySelectorAll('main').forEach(x=>{if(x!==m)x.remove()});m.hidden=false;

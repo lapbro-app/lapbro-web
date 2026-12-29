@@ -2,11 +2,12 @@
 // llama a delete_my_account, igual que Ajustes > «Borrar mi cuenta». La sesión no se guarda en el dispositivo.
 // Con Google: se va a su página y se vuelve aquí con un justificante; entonces solo faltan la casilla y el botón.
 (()=>{
+const EN={"No se ha podido entrar con Google. Prueba otra vez.": "Couldn't sign in with Google. Try again.", "Un momento…": "One moment…", "Esa cuenta de Google no tiene piloto en LapBro. No queda nada guardado.": "That Google account has no driver in LapBro. Nothing has been kept.", "Vas a borrar la cuenta de {0}.": "You're about to delete the account of {0}.", "El correo o la contraseña no son correctos.": "The email or password is incorrect.", "Demasiados intentos seguidos. Espera un minuto.": "Too many attempts in a row. Wait a minute.", "No hay conexión con el servidor. Inténtalo otra vez.": "Can't reach the server. Try again.", "Escribe tu correo y tu contraseña.": "Enter your email and password.", "Marca la casilla para confirmar que quieres borrarla.": "Tick the box to confirm you want to delete it.", "Tu cuenta de LapBro se ha borrado.": "Your LapBro account has been deleted.", "No se ha podido borrar. Inténtalo otra vez o escríbenos.": "Couldn't delete it. Try again or write to us."},TX=t=>document.documentElement.lang==='en'&&EN[t]||t;
 const SB_URL='https://bmrsgxhxmoeraohhozvl.supabase.co',SB_PUENTE='https://api.lapbro.app',SB_KEY='sb_publishable_DClLifSolX7seDMUckH_DA_sC0vxHAo',GOO_ID='1085307736497-466b4fgpsg5hiom8jmsp50bhilln864o.apps.googleusercontent.com',GOOK='rebufo.google',$=id=>document.getElementById(id);
 // por nuestro puente; si no contesta en 3 s, directo a Supabase
 const camino=()=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),3000);return fetch(SB_PUENTE+'/auth/v1/health',{headers:{apikey:SB_KEY},cache:'no-store',signal:c.signal}).then(r=>r.status<500?SB_PUENTE:SB_URL,()=>SB_URL).finally(()=>clearTimeout(t))};
 const cliente=async()=>window.supabase.createClient(await camino(),SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-const say=(t,mal)=>{$('msg').textContent=t;$('msg').className=mal?'mal':''};
+const say=(t,mal)=>{$('msg').textContent=TX(t);$('msg').className=mal?'mal':''};
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),azar=()=>hex(crypto.getRandomValues(new Uint8Array(24)));
 let sb=null,uid=null; // sesión abierta con Google
 // lo que trae la vuelta de Google (se quita de la dirección al momento)
@@ -23,7 +24,7 @@ if(vuelta)(async()=>{if(vuelta.e)return say(FALLA,1);$('go').disabled=$('goo').d
   const g=await c.rpc('google_in');if(g.error)throw g.error;
   const p=await c.from('profiles').select('id').eq('id',data.user.id).maybeSingle();if(p.error)throw p.error;
   if(!p.data){const r=await c.rpc('delete_my_account');if(r.error)throw r.error;say('Esa cuenta de Google no tiene piloto en LapBro. No queda nada guardado.',1);return} // entrar aquí la acaba de crear
-  sb=c;uid=data.user.id;$('datos').hidden=$('con').hidden=true;$('quien').hidden=false;$('quien').textContent='Vas a borrar la cuenta de '+data.user.email+'.';say('')
+  sb=c;uid=data.user.id;$('datos').hidden=$('con').hidden=true;$('quien').hidden=false;$('quien').textContent=TX('Vas a borrar la cuenta de {0}.').replace('{0}',()=>data.user.email);say('')
  }catch(x){say(errores(x)||FALLA,1)}finally{$('go').disabled=$('goo').disabled=false}})();
 const errores=x=>{const t=String((x&&x.message)||x);return /invalid login|invalid credentials/i.test(t)?'El correo o la contraseña no son correctos.':/rate limit|too many/i.test(t)?'Demasiados intentos seguidos. Espera un minuto.':
  /fetch|network|load failed/i.test(t)?'No hay conexión con el servidor. Inténtalo otra vez.':''};
